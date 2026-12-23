@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metro-interlock: routes and conflicts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>metro-interlock</h1>
+  <p>Pick a route and see which other routes it shuts out. Click a block to park a train in it.</p>
+  <p class="stamp">Proposed layout. Not agreed yet, nothing proved yet.</p>
+</header>
+
+<main>
+<section class="panel" aria-label="Track diagram">
+<svg id="diagram" viewBox="0 0 900 400" role="group" aria-label="Two stations joined by two tracks with one crossover">
+  <text class="station" x="155" y="208">STATION A</text>
+  <text class="station" x="745" y="208">STATION B</text>
+
+  <!-- The black track. Blocks and signals get their click handling in app.js. -->
+  <g class="track">
+    <path d="M370 130L530 270"/>
+    <path d="M30 130H280M296 130H604M620 130H870M30 270H280M296 270H604M620 270H870"/>
+  </g>
+  <g id="gaps" class="gap"></g>
+  <g id="paths"></g>
+  <g id="blocks"></g>
+  <g class="joint"><path d="M288 108V152M612 108V152M288 248V292M612 248V292"/></g>
+  <g id="signals"></g>
+  <text id="ptLabel" class="ptlabel" x="596" y="208">PT_M: NORMAL</text>
+</svg>
+<ul class="key" aria-label="Key">
+  <li><i class="k-one"></i>path of the chosen route</li>
+  <li id="keyTwo"><i class="k-two"></i>path of the second route</li>
+  <li><i class="k-train"></i>block with a train</li>
+  <li><i class="k-claim"></i>block the route needs clear</li>
+</ul>
+</section>
+
+<section class="answer" aria-live="polite">
+  <h2 id="answerTitle"></h2>
+  <div id="answerBody"></div>
+  <div id="quizButtons" hidden>
+    <button type="button" data-guess="yes">Yes, both can run</button>
+    <button type="button" data-guess="no">No, they conflict</button>
+  </div>
+  <div class="tools">
+    <button type="button" id="quiz">Quiz me on a pair</button>
+    <button type="button" id="clear">Clear the panel</button>
+  </div>
+</section>
+
+<section class="routes">
+  <h2>Routes</h2>
+  <table id="routeTable">
+    <thead><tr><th>Route</th><th>Signal</th><th>Blocks that must be clear</th><th>PT_M</th><th>Right now</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="matrix">
+  <h2>Which routes conflict</h2>
+  <p>Click a square to compare the two routes on the panel. Arrow keys move around the table.</p>
+  <table id="matrix"></table>
+</section>
+
+<section class="assume">
+  <h2>What we assume about trains</h2>
+  <ol id="assumptions"></ol>
+</section>
+</main>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

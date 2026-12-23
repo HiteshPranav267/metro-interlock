@@ -1,0 +1,104 @@
+/* Modelled on an old mosaic signalling panel: grey-green enamel tiles, black track, lit strips. */
+:root {
+  --enamel: #b4bfa9; --tile: #a3af98; --ink: #1d2222; --desk: #e6e7e1;
+  --lit: #fffdf0; --second: #ffc61a; --red: #c4231a; --green: #0b6b3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink);
+  font: 17px/1.5 Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", Arial, sans-serif; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 22px; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
+h2 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
+p { margin: 0 0 8px; max-width: 76ch; }
+.stamp { display: inline-block; border: 2px solid var(--red); color: var(--red); padding: 1px 8px; margin: 2px 0 14px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 26px 30px; padding-bottom: 50px; }
+.panel, .routes, .assume { grid-column: 1 / -1; }
+.matrix { grid-column: 1; grid-row: 2; }
+.answer { grid-column: 2; grid-row: 2; }
+
+.panel { border: 3px solid #59625a; background-color: var(--enamel);
+  background-image: linear-gradient(var(--tile) 1px, transparent 1px), linear-gradient(90deg, var(--tile) 1px, transparent 1px);
+  background-size: 34px 34px; }
+svg { display: block; width: 100%; height: auto; max-height: 58vh; }
+svg text { font-size: 20px; text-anchor: middle; fill: var(--ink); }
+.station { letter-spacing: 1px; }
+.track path { stroke: var(--ink); stroke-width: 30; fill: none; }
+.joint path { stroke: var(--ink); stroke-width: 4; }
+.gap path { stroke: var(--enamel); stroke-width: 9; }
+.route path { fill: none; stroke-width: 7; }
+.route.one path { stroke: var(--lit); }
+.route.two path { stroke: var(--second); stroke-dasharray: 16 8; }
+
+.block, .signal { cursor: pointer; outline: none; }
+.block .hit { fill: transparent; }
+.block .claim { fill: none; stroke: none; }
+.block.claimed .claim { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 5; }
+.block .train { display: none; }
+.block.occupied .train { display: inline; }
+.train rect { fill: var(--red); stroke: #fff; stroke-width: 2; }
+.train text { fill: #fff; font-size: 17px; }
+.block .clash { display: none; }
+.block.both .clash { display: inline; }
+.clash rect { fill: var(--ink); } .clash text { fill: #fff; font-size: 16px; }
+.block:hover .claim, .signal:hover .ring { stroke: var(--ink); stroke-width: 3; }
+.block:focus-visible .claim, .signal:focus-visible .ring { stroke: #0039c9; stroke-width: 5; stroke-dasharray: none; }
+.signal .hit { fill: transparent; } .signal .ring { fill: none; stroke: none; }
+.signal .post { fill: none; stroke: var(--ink); stroke-width: 4; }
+.signal circle { fill: var(--red); stroke: var(--ink); stroke-width: 3; }
+.signal.go circle { fill: var(--green); }
+.signal .lamp { fill: #fff; font-size: 18px; }
+
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 8px 14px; font-size: 15px;
+  background: var(--enamel); border-top: 1px solid #59625a; }
+.key i { display: inline-block; width: 34px; height: 14px; margin-right: 8px; vertical-align: -2px; background: var(--ink); }
+.key .k-one { border: solid var(--ink); border-width: 4px 0; background: var(--lit); }
+.key .k-two { border: solid var(--ink); border-width: 4px 0; background: repeating-linear-gradient(90deg, var(--second) 0 9px, var(--ink) 9px 13px); }
+.key .k-train { background: var(--red); border: 1px solid #fff; }
+.key .k-claim { background: none; border: 2px dotted var(--ink); }
+
+button { font: inherit; color: inherit; background: #fafaf5; border: 2px solid var(--ink); padding: 5px 12px; cursor: pointer; }
+button:hover { background: #fff3c4; }
+button:focus-visible { outline: 4px solid #0039c9; outline-offset: 1px; }
+button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.answer { border-left: 5px solid var(--ink); padding-left: 16px; min-height: 270px; }
+.answer ul { margin: 0 0 8px; padding-left: 20px; }
+.tools, #quizButtons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#quizButtons[hidden] { display: none; }
+
+table { border-collapse: collapse; }
+#routeTable { width: 100%; }
+#routeTable th { text-align: left; font-weight: normal; font-size: 15px; padding: 4px 10px 4px 0; border-bottom: 2px solid var(--ink); }
+#routeTable td { padding: 7px 10px 7px 0; border-bottom: 1px solid #a9aca3; vertical-align: top; }
+#routeTable td:last-child { width: 34%; }
+.no::before { content: "✕ "; color: var(--red); } .yes::before { content: "✓ "; color: var(--green); }
+
+#matrix th { font-weight: normal; font-size: 15px; padding: 3px 5px; line-height: 1.2; }
+#matrix tbody th { text-align: right; white-space: nowrap; padding-right: 8px; }
+#matrix td { padding: 2px; }
+#matrix td button { width: 58px; height: 40px; padding: 0; border-width: 1px; }
+#matrix td button.x { background: #d9bdb4; } #matrix td button.ok { background: #fafaf5; }
+#matrix td button.x:hover, #matrix td button.ok:hover { background: #fff3c4; }
+#matrix td button.shown { outline: 4px solid var(--ink); outline-offset: -1px; }
+#matrix td button:focus-visible { outline: 4px solid #0039c9; }
+#matrix .same { text-align: center; color: #666b63; }
+.assume li { margin-bottom: 4px; max-width: 75ch; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .matrix, .answer { grid-column: 1; grid-row: auto; }
+  .answer { min-height: 0; }
+}
+@media (max-width: 560px) {
+  header, main { padding-left: 12px; padding-right: 12px; }
+  svg text { font-size: 32px; } .train text, .clash text, .signal .lamp { font-size: 26px; }
+  .station { display: none; } .ptlabel { transform: translateX(26px); }
+  #matrix { width: 100%; table-layout: fixed; }
+  #matrix th { font-size: 14px; padding: 2px 0; } #matrix tbody th { white-space: normal; }
+  #matrix td button { width: 100%; }
+  #routeTable thead { display: none; }
+  #routeTable tr { display: block; padding: 8px 0; border-bottom: 1px solid #a9aca3; }
+  #routeTable td, #routeTable td:last-child { display: block; width: auto; border: 0; padding: 2px 0; }
+  #routeTable td[data-label]::before { content: attr(data-label) ": "; color: #555b54; }
+}
