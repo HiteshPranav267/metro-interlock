@@ -2,8 +2,9 @@
 // Used by both the simulation and the formal setup, so they agree on how trains behave.
 // Four trains is the most there can ever be: they start in platforms and there are four.
 
+import interlock_pkg::*;   // up here because Yosys does not accept it after the module name
+
 module railway
-  import interlock_pkg::*;
 #(
   parameter int TRAINS = 4
 ) (

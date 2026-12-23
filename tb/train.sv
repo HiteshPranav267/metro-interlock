@@ -4,8 +4,9 @@
 // The go_* and turn inputs are the driver's choices. The at_* and can_* outputs say which
 // choices break the rules, so the formal setup can forbid them and the simulation can skip them.
 
+import interlock_pkg::*;   // up here because Yosys does not accept it after the module name
+
 module train
-  import interlock_pkg::*;
 (
   input  logic                   clk,
   input  logic                   load,          // place the train, first cycle only

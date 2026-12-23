@@ -2,13 +2,19 @@
 // Default taken, not yet confirmed by Hitesh.
 //
 // Each table has one row per route. Rows are written from route 5 down to route 0,
-// because the leftmost item of a packed array is the highest index.
+// because the leftmost part of a vector is its highest bits.
 
 package interlock_pkg;
 
   localparam int NUM_BLOCKS  = 6;
   localparam int NUM_ROUTES  = 6;
   localparam int NUM_SIGNALS = 4;
+
+  // Every table below has rows of 6 bits, stored end to end in one long vector.
+  // TABLE[6*r +: 6] is row r: start at bit 6*r and take 6 bits upwards.
+  //
+  // A two-dimensional table would look nicer, but Yosys 0.72 reads one in a package wrongly and
+  // gives no warning: TABLE[2] becomes bit 2 instead of row 2.
 
   // Block numbers, west to east.
   localparam int BLK_A1 = 0;
@@ -31,7 +37,7 @@ package interlock_pkg;
   localparam int RT_B2_A1 = 5;
 
   // Blocks that must be clear.              bit order: B2 B1 M2 M1 A2 A1
-  localparam logic [NUM_ROUTES-1:0][NUM_BLOCKS-1:0] ROUTE_BLOCKS = {
+  localparam logic [35:0] ROUTE_BLOCKS = {
     6'b001101,  // RT_B2_A1: M2 M1 A1
     6'b001010,  // RT_B2_A2: M2 A2
     6'b000101,  // RT_B1_A1: M1 A1
@@ -41,7 +47,7 @@ package interlock_pkg;
   };
 
   // The platform the train starts from.
-  localparam logic [NUM_ROUTES-1:0][NUM_BLOCKS-1:0] ROUTE_START = {
+  localparam logic [35:0] ROUTE_START = {
     6'b100000,  // RT_B2_A1
     6'b100000,  // RT_B2_A2
     6'b010000,  // RT_B1_A1
@@ -51,7 +57,7 @@ package interlock_pkg;
   };
 
   // The platform the train ends in.
-  localparam logic [NUM_ROUTES-1:0][NUM_BLOCKS-1:0] ROUTE_END = {
+  localparam logic [35:0] ROUTE_END = {
     6'b000001,  // RT_B2_A1
     6'b000010,  // RT_B2_A2
     6'b000001,  // RT_B1_A1
@@ -61,7 +67,7 @@ package interlock_pkg;
   };
 
   // Routes that must never be set together.  bit order: route 5 down to route 0
-  localparam logic [NUM_ROUTES-1:0][NUM_ROUTES-1:0] ROUTE_CONFLICTS = {
+  localparam logic [35:0] ROUTE_CONFLICTS = {
     6'b011111,  // RT_B2_A1: everything else
     6'b100110,  // RT_B2_A2: RT_B2_A1 RT_A2_B2 RT_A1_B2
     6'b100011,  // RT_B1_A1: RT_B2_A1 RT_A1_B2 RT_A1_B1
@@ -74,7 +80,8 @@ package interlock_pkg;
   localparam logic [NUM_ROUTES-1:0] ROUTE_REVERSE = 6'b100010;
 
   // Which routes each signal controls.
-  localparam logic [NUM_SIGNALS-1:0][NUM_ROUTES-1:0] SIGNAL_ROUTES = {
+  localparam logic [35:0] SIGNAL_ROUTES = {
+    12'b0,      // unused, four signals only
     6'b110000,  // SIG_B2: RT_B2_A1 RT_B2_A2
     6'b001000,  // SIG_B1: RT_B1_A1
     6'b000100,  // SIG_A2: RT_A2_B2

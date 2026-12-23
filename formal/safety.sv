@@ -37,8 +37,8 @@ module safety #(
   wire clear_b2_a1 = !busy[M2] && !busy[M1] && !busy[A1];
 
   // What was true one clock ago.
-  logic       past_ok, past_rst, past_any_route, past_cmd;
-  initial     past_ok = 1'b0;
+  logic past_ok = 1'b0;
+  logic past_rst, past_any_route, past_cmd;
   always_ff @(posedge clk) begin
     past_ok        <= started;
     past_rst       <= rst;
@@ -54,6 +54,8 @@ module safety #(
         P0_ONE_TRAIN_PER_BLOCK: assert ((on[i] & on[j]) == '0);
     end
   end
+
+`ifndef ONLY_P0   // set by the "crash" task, which asks how far a bug can go before trains meet
 
   always @(posedge clk) if (started) begin
     // -------------------------------------------------------------- the four rules
@@ -127,5 +129,7 @@ module safety #(
       end
     end
   end
+
+`endif
 
 endmodule

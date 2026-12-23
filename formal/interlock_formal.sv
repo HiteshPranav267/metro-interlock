@@ -1,8 +1,9 @@
 // Formal setup: the interlocking, the railway around it, the assumptions and the cover goals.
 // Everything marked anyseq or anyconst is chosen by the solver, which tries all possibilities.
 
+import interlock_pkg::*;   // up here because Yosys does not accept it after the module name
+
 module interlock_formal
-  import interlock_pkg::*;
 (
   input logic clk
 );
@@ -18,8 +19,7 @@ module interlock_formal
   (* anyconst *) logic [TRAINS-1:0]     start_east;
   (* anyconst *) logic                  start_reverse;
 
-  logic started;
-  initial started = 1'b0;
+  logic started = 1'b0;
   always_ff @(posedge clk) started <= 1'b1;
   wire rst = rst_any || !started;      // the design is always reset in the first cycle
 
@@ -61,14 +61,14 @@ module interlock_formal
     last_rst <= rst;
     for (int r = 0; r < NUM_ROUTES; r++)
       went_green[r] <= !rst && route_set[r]
-        && (went_green[r] || (occupied & ROUTE_BLOCKS[r]) == '0 && signal_green != '0);
+        && (went_green[r] || (occupied & ROUTE_BLOCKS[6*r +: 6]) == '0 && signal_green != '0);
   end
 
   for (genvar r = 0; r < NUM_ROUTES; r++) begin : cov
     // The route was set, its signal went green, and it was released by a train arriving.
     always @(posedge clk) if (started)
       COV_ROUTE_COMPLETES: cover (went_green[r] && last_set[r] && !route_set[r] && !last_rst
-                                  && (occupied & ROUTE_END[r]) != '0);
+                                  && (occupied & ROUTE_END[6*r +: 6]) != '0);
   end
 
   // Trains really moving side by side on each compatible pair.
