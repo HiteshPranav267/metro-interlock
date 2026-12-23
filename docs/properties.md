@@ -1,6 +1,8 @@
-# Safety properties (stage 2)
+# Safety properties
 
-Written before the RTL. The SystemVerilog versions are in `formal/safety.sv`.
+Written in stage 2, before the RTL. The SystemVerilog versions are in `formal/safety.sv`.
+Results from stage 4 are in `formal/results/summary.txt`: all of P0 to P4 and the helper facts are
+proved by k-induction at depth 4, and again by PDR. All 12 cover goals are reached.
 
 ## The pitch
 
@@ -63,6 +65,25 @@ to move a train.
 If the assumptions contradicted each other, every proof would pass for a silly reason: there would
 be no behaviour left to check. The cover goals run under the same assumptions, so reaching
 them shows this is not the case.
+
+## Which assertion syntax the tools accept
+
+Tested with Yosys 0.72+113, using its own SystemVerilog reader, one small file per feature.
+
+| Accepted | Rejected with a syntax error |
+|---|---|
+| `NAME: assert (...)`, `assume (...)` and `cover (...)` inside `always @(posedge clk)` | `assert property (@(posedge clk) ...)` |
+| `$past`, `$stable`, `$rose` | `disable iff`, `\|->`, `\|=>`, `##1` |
+| `$onehot0`, `$countones` | `property ... endproperty`, `cover property` with a sequence |
+| `import pkg::*;` above the module, `.*` ports | `import` after the module name, `bind` |
+
+So the properties are plain clocked assertions. Where a rule looks one clock back, a register named
+`past_...` remembers the old value.
+
+**One case is accepted and wrong.** A two-dimensional table in a package is read without any warning, but
+`TABLE[2]` gives bit 2 instead of row 2. The first proof run failed because of it, while the
+simulation passed. The tables are now flat vectors, and `tb/run_sim.sh` simulates Yosys' own netlist
+to check that both tools see the same design.
 
 ## How many trains?
 

@@ -1,0 +1,42 @@
+# Run through formal/run.sh, which copies the sources next to this file first.
+
+[tasks]
+prove    main
+pdr      main
+bmc      main
+cover    main
+crash    only_p0
+
+[options]
+prove: mode prove
+prove: depth 4
+pdr:   mode prove
+bmc:   mode bmc
+bmc:   depth 30
+bmc:   append 2
+crash: mode bmc
+crash: depth 30
+crash: append 1
+cover: mode cover
+cover: depth 40
+cover: append 3
+
+[engines]
+prove: smtbmc yices
+pdr:   abc pdr
+bmc:   smtbmc yices
+crash: smtbmc yices
+cover: smtbmc yices
+
+[script]
+main:    read_verilog -formal -sv interlock_pkg.sv interlock.sv train.sv railway.sv safety.sv interlock_formal.sv
+only_p0: read_verilog -formal -sv -DONLY_P0 interlock_pkg.sv interlock.sv train.sv railway.sv safety.sv interlock_formal.sv
+prep -top interlock_formal
+
+[files]
+interlock_pkg.sv
+interlock.sv
+train.sv
+railway.sv
+safety.sv
+interlock_formal.sv

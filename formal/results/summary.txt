@@ -1,0 +1,10 @@
+prove | PASS | k-induction, depth 4, SMT solver Yices
+pdr | PASS | the same assertions with a second method, ABC pdr
+bmc | PASS | first 30 cycles after power-on
+cover | PASS | 12 goals reached within 40 cycles
+bug1 | FAIL | expected to fail. Broken: INV_CMD_MATCHES_ROUTE P1_NO_CONFLICTING_ROUTES 
+bug2 | FAIL | expected to fail. Broken: P2_GREEN_MEANS_CLEAR_A1 P2_GREEN_MEANS_POINTS_LOCKED 
+bug3 | FAIL | expected to fail. Broken: P3_POINTS_STILL_UNDER_TRAIN 
+bug1_crash | FAIL | can two trains meet within 30 cycles? yes
+bug2_crash | FAIL | can two trains meet within 30 cycles? yes
+bug3_crash | FAIL | can two trains meet within 30 cycles? yes
