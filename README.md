@@ -16,6 +16,8 @@ Open `ui/index.html` in a browser. Nothing to install.
   crash.
 - **Explore the tables:** pick routes, park trains, see what conflicts and why, and take the quiz.
 
+![Comparing two routes that conflict in block BLK_M1](docs/panel.png)
+
 ## Run the checks
 
 In Linux or WSL, with the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and Rust:

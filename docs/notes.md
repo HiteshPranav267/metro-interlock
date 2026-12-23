@@ -364,3 +364,34 @@ shape of the list and picks out the pieces in one step:
    No. It looked at one recording. The proof is the job of stage 4.
 
 </details>
+
+## Stage 7: saying exactly what was shown
+
+**Example.** Two sentences about the same work:
+
+- "The interlocking is proved safe."
+- "It is proved that two modelled trains never share a block, if trains stop at red and the detectors are right."
+
+The first sounds better and is wrong. A proof covers the design, the model around it and the
+assumptions, and nothing else. The README keeps four words apart:
+
+| Word | Meaning here |
+|---|---|
+| Proved | True in every cycle, for every input the assumptions allow |
+| Bounded | True for the first 30 cycles after power-on |
+| Randomly tested | No failure in the runs that were tried |
+| Assumed | Not checked at all |
+
+The last test was to clone the repo into an empty folder and run only the commands in the README. The
+rebuilt files matched the committed ones exactly.
+
+<details><summary>Check yourself: stage 7</summary>
+
+1. *A real detector fails and shows an occupied block as clear. Does the proof still hold?*
+   No. Perfect detection is an assumption, so that case was never looked at.
+2. *Why keep the simulation when there is a proof?*
+   It uses another tool on the same design. That is how the misread table was understood.
+3. *What do "7 flip-flops and 101 cells" not tell you?*
+   Area or speed on a real chip. They are generic gates with no size or delay.
+
+</details>
