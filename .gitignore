@@ -1,0 +1,8 @@
+# build output, tool caches and waveforms (for later stages)
+target/
+obj_dir/
+*.vcd
+*.fst
+*.log
+# SymbiYosys makes one folder per run, named after the .sby file
+formal/*/

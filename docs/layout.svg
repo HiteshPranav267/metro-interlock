@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Bahnschrift, Arial, sans-serif" font-size="20">
+  <title>Proposed layout: two stations, two tracks, one crossover</title>
+  <rect width="900" height="400" fill="#fff"/>
+  <g fill="#e4e7de"><rect x="30" y="158" width="250" height="84"/><rect x="620" y="158" width="250" height="84"/></g>
+  <g text-anchor="middle"><text x="155" y="207">STATION A (west)</text><text x="745" y="207">STATION B (east)</text></g>
+  <g stroke="#22272a" stroke-width="10" fill="none">
+    <path d="M30 130H280M296 130H604M620 130H870M30 270H280M296 270H604M620 270H870M370 130L530 270"/>
+  </g>
+  <g stroke="#22272a" stroke-width="3" fill="none"><path d="M288 114V146M612 114V146M288 254V286M612 254V286"/></g>
+  <g text-anchor="middle">
+    <text x="130" y="110">BLK_A1</text><text x="450" y="110">BLK_M1</text><text x="770" y="110">BLK_B1</text>
+    <text x="130" y="308">BLK_A2</text><text x="450" y="308">BLK_M2</text><text x="770" y="308">BLK_B2</text>
+    <text x="500" y="195">PT_M</text>
+  </g>
+  <g fill="none" stroke="#22272a" stroke-width="3">
+    <path d="M250 116V74H262M650 116V74H638M250 284V336H262M650 284V336H638"/>
+    <circle cx="272" cy="74" r="10"/><circle cx="628" cy="74" r="10"/><circle cx="272" cy="336" r="10"/><circle cx="628" cy="336" r="10"/>
+  </g>
+  <g text-anchor="middle"><text x="250" y="52">SIG_A1 &#8594;</text><text x="650" y="52">&#8592; SIG_B1</text><text x="250" y="372">SIG_A2 &#8594;</text><text x="650" y="372">&#8592; SIG_B2</text></g>
+  <text x="450" y="30" text-anchor="middle" font-size="17">PROPOSED. Not agreed yet.</text>
+</svg>
