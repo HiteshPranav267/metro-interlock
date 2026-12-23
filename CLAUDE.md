@@ -33,4 +33,7 @@ everything red is safe but useless.
 - Educational only. Do not claim compliance with any railway safety standard.
 
 ## Status
-Not started. Next: stage 1.
+Stage 1 drafted (2026-12-23): layout, route table and conflict table are in docs/layout.md,
+with an interactive page in ui/index.html. All of it is PROPOSED. Hitesh still has to answer the
+six decisions at the end of docs/layout.md. No RTL and no proofs yet.
+Next: agree the layout, then stage 2.
