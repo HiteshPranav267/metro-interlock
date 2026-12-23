@@ -25,7 +25,7 @@ const PATHS = {
 const GAPS = { NORMAL: "M393 128L371 153M507 272L529 247", REVERSE: "M415 113V147M485 253V287" };
 
 // ---- What the user has set ----
-const state = { one: null, two: null, occupied: new Set(), quiz: null, note: "" };  // quiz: null, "asking", "yes", "no"
+const state = { one: null, two: null, occupied: new Set(), quiz: null, note: "", mode: "tables" };  // quiz: null, "asking", "yes", "no"
 
 const route = id => LAYOUT.routes.find(r => r.id === id);
 const pair = (a, b) => LAYOUT.pairs.find(p => (p.a === a && p.b === b) || (p.a === b && p.b === a));
@@ -47,9 +47,10 @@ function el(tag, attrs, parent, text) {
   if (parent) parent.append(node);
   return node;
 }
-function clickable(node, action) {
-  node.addEventListener("click", action);
+function clickable(node, action) {   // blocks and signals. Only live while exploring the tables
+  node.addEventListener("click", () => { if (state.mode === "tables") action(); });
   node.addEventListener("keydown", e => {
+    if (state.mode !== "tables") return;
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(); }
   });
 }
@@ -271,4 +272,3 @@ function explain(one, two, both, asking) {
   }
 }
 
-draw();

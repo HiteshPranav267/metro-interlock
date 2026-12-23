@@ -50,6 +50,27 @@ svg text { font-size: 20px; text-anchor: middle; fill: var(--ink); }
 .signal.go circle { fill: var(--green); }
 .signal .lamp { fill: #fff; font-size: 18px; }
 
+nav { max-width: 1120px; margin: 0 auto 14px; padding: 0 20px; display: flex; gap: 0; }
+nav button + button { border-left: 0; }
+[hidden] { display: none !important; }
+
+.train-body { fill: none; stroke: var(--red); stroke-width: 24; }
+.train-edge { fill: none; stroke: #fff; stroke-width: 28; }
+.train-name { fill: #fff !important; font-size: 17px !important; }
+.controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: -8px; }
+.controls select, .controls input { font: inherit; } .controls select { padding: 5px; border: 2px solid var(--ink); background: #fafaf5; max-width: 100%; }
+.cycle { flex: 1 1 240px; display: flex; gap: 8px; align-items: center; } .cycle input { flex: 1; min-width: 90px; accent-color: var(--ink); }
+output { display: inline-block; min-width: 3ch; text-align: right; font-weight: bold; }
+.waves { grid-column: 1; grid-row: 3; min-width: 0; } .story { grid-column: 2; grid-row: 3; border-left: 5px solid var(--ink); padding-left: 16px; }
+.story h3 { font-size: 17px; margin: 14px 0 4px; } .story ul { margin: 0; padding-left: 20px; min-height: 9em; }
+.story .broken { color: var(--red); font-weight: bold; }
+pre { background: #fafaf5; border: 1px solid #a9aca3; padding: 8px; overflow-x: auto; font: 13px/1.45 Consolas, monospace; margin: 8px 0; white-space: pre-wrap; } pre:empty { display: none; }
+.wavebox { display: flex; background: #1d2222; } #waveScroll { overflow-x: auto; flex: 1; }
+.wavebox svg { width: auto; height: auto; max-height: none; flex: none; } #wave { cursor: pointer; }
+.wavebox text { text-anchor: start; fill: #dfe6d8; font-size: 13px; }
+.wave-line { fill: none; stroke: #9fd6a2; stroke-width: 1.5; } .wave-grid { stroke: #39423f; } .wave-now { fill: #fff; opacity: .22; } .wave-bad { fill: var(--red); opacity: .55; }
+.wave-group { fill: #ffc61a !important; }
+
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 8px 14px; font-size: 15px;
   background: var(--enamel); border-top: 1px solid #59625a; }
 .key i { display: inline-block; width: 34px; height: 14px; margin-right: 8px; vertical-align: -2px; background: var(--ink); }
@@ -91,12 +112,15 @@ table { border-collapse: collapse; }
 
 @media (max-width: 860px) {
   main { grid-template-columns: minmax(0, 1fr); }
-  .matrix, .answer { grid-column: 1; grid-row: auto; }
+  .matrix, .answer, .waves, .story { grid-column: 1; grid-row: auto; }
+  .story { order: 1; } .waves { order: 2; }
   .answer { min-height: 0; }
 }
 @media (max-width: 560px) {
   header, main { padding-left: 12px; padding-right: 12px; }
-  svg text { font-size: 32px; } .train text, .clash text, .signal .lamp { font-size: 26px; }
+  nav { padding: 0 12px; }
+  svg text { font-size: 32px; } .train text, .clash text, .signal .lamp { font-size: 26px; } .train-name { font-size: 24px !important; }
+  .wavebox text { font-size: 13px; }
   .station { display: none; } .ptlabel { transform: translateX(26px); }
   #matrix { width: 100%; table-layout: fixed; }
   #matrix th { font-size: 14px; padding: 2px 0; } #matrix tbody th { white-space: normal; }

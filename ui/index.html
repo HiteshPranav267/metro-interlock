@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>metro-interlock: routes and conflicts</title>
+<title>metro-interlock</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>metro-interlock</h1>
-  <p>Pick a route and see which other routes it shuts out. Click a block to park a train in it.</p>
+  <p data-in="tables">Pick a route and see which other routes it shuts out. Click a block to park a train in it.</p>
+  <p data-in="replay" hidden>Recordings of the SystemVerilog running, one frame per clock cycle. Pick the real design, or one of three versions broken on purpose.</p>
   <p class="stamp">Layout: default taken, not yet confirmed.</p>
 </header>
+
+<nav aria-label="View">
+  <button type="button" data-mode="tables" aria-pressed="true">Explore the tables</button>
+  <button type="button" data-mode="replay" aria-pressed="false">Watch the hardware</button>
+</nav>
 
 <main>
 <section class="panel" aria-label="Track diagram">
@@ -28,18 +34,19 @@
   <g id="paths"></g>
   <g id="blocks"></g>
   <g class="joint"><path d="M288 108V152M612 108V152M288 248V292M612 248V292"/></g>
+  <g id="trains"></g>
   <g id="signals"></g>
   <text id="ptLabel" class="ptlabel" x="596" y="208">PT_M: NORMAL</text>
 </svg>
 <ul class="key" aria-label="Key">
-  <li><i class="k-one"></i>path of the chosen route</li>
-  <li id="keyTwo"><i class="k-two"></i>path of the second route</li>
+  <li><i class="k-one"></i>path of a route</li>
+  <li id="keyTwo"><i class="k-two"></i>path of a second route</li>
   <li><i class="k-train"></i>block with a train</li>
   <li><i class="k-claim"></i>block the route needs clear</li>
 </ul>
 </section>
 
-<section class="answer" aria-live="polite">
+<section class="answer" data-in="tables" aria-live="polite">
   <h2 id="answerTitle"></h2>
   <p id="answerNote" class="note"></p>
   <div id="answerBody"></div>
@@ -53,7 +60,7 @@
   </div>
 </section>
 
-<section class="routes">
+<section class="routes" data-in="tables">
   <h2>Routes</h2>
   <table id="routeTable">
     <thead><tr><th>Route</th><th>Signal</th><th>Blocks that must be clear</th><th>PT_M</th><th>Right now</th></tr></thead>
@@ -61,24 +68,49 @@
   </table>
 </section>
 
-<section class="rules">
+<section class="rules" data-in="tables">
   <h2>The safety rules</h2>
+  <p id="proofNote"></p>
   <ul id="rules"></ul>
 </section>
 
-<section class="matrix">
+<section class="matrix" data-in="tables">
   <h2>Which routes conflict</h2>
   <p>Click a square to compare the two routes on the panel. Arrow keys move around the table.</p>
   <table id="matrix"></table>
 </section>
 
-<section class="assume">
+<section class="assume" data-in="tables">
   <h2>What we assume about trains</h2>
   <ol id="assumptions"></ol>
+</section>
+
+<section class="controls" data-in="replay" hidden>
+  <label>Recording <select id="trace"></select></label>
+  <button type="button" id="play">Play</button>
+  <button type="button" id="back" aria-label="One cycle back">◀ step</button>
+  <button type="button" id="next" aria-label="One cycle forward">step ▶</button>
+  <label>Speed <select id="speed"><option value="0.7">slow</option><option value="1.6" selected>normal</option><option value="4">fast</option></select></label>
+  <label class="cycle">Clock cycle <output id="cycleNo">1</output><input type="range" id="seek" min="0" value="0"></label>
+</section>
+<section class="story" data-in="replay" hidden>
+  <h2 id="traceTitle"></h2>
+  <p id="traceAbout"></p>
+  <pre id="traceDiff"></pre>
+  <h3>In this cycle</h3>
+  <ul id="events"></ul>
+</section>
+<section class="waves" data-in="replay" hidden>
+  <h2>The same cycles as a waveform</h2>
+  <p>Click anywhere on it to jump to that cycle.</p>
+  <div class="wavebox"><svg id="waveNames" aria-hidden="true"></svg><div id="waveScroll"><svg id="wave" role="img" aria-label="Waveform of the recording"></svg></div></div>
 </section>
 </main>
 <script src="layout.js"></script>
 <script src="rules.js"></script>
+<script src="results.js"></script>
+<script src="traces.js"></script>
 <script src="app.js"></script>
+<script src="replay.js"></script>
 </body>
 </html>
