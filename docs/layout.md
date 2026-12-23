@@ -1,7 +1,7 @@
 # Layout, routes and conflicts (stage 1)
 
-**Status: PROPOSED.** Nothing here is agreed yet. The decisions at the bottom need
-an answer before any RTL is written.
+**Status: default taken, not yet confirmed.** The later stages use this layout. Hitesh still has to
+confirm the decisions at the bottom.
 
 The page in `ui/` shows the same tables. Its data is in `ui/layout.js`. If you change one,
 change the other.
@@ -97,7 +97,7 @@ Any later proof is only as good as this list.
 9. At reset, no block holds more than one train and every train is standing in a platform.
 10. A train may wait at a green signal for any length of time.
 
-## Decisions needed from Hitesh
+## Decisions: defaults taken, not yet confirmed by Hitesh
 
 | # | Question | Proposed | Other option |
 |---|---|---|---|

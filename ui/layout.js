@@ -1,9 +1,10 @@
-// PROPOSED layout, route table and conflict table for metro-interlock.
+// Layout, route table and conflict table for metro-interlock.
+// Default taken, not yet confirmed by Hitesh.
 // Written by hand. The page only displays this data, it does not work anything out
 // about which routes conflict. docs/layout.md holds the same tables in readable form.
 
 const LAYOUT = {
-  status: "PROPOSED",
+  status: "default taken, not yet confirmed",
 
   blocks: [
     { id: "BLK_A1", track: 1, what: "Station A, platform on track 1" },

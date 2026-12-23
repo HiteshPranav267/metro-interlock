@@ -10,7 +10,7 @@
 <header>
   <h1>metro-interlock</h1>
   <p>Pick a route and see which other routes it shuts out. Click a block to park a train in it.</p>
-  <p class="stamp">Proposed layout. Not agreed yet, nothing proved yet.</p>
+  <p class="stamp">Layout: default taken, not yet confirmed.</p>
 </header>
 
 <main>
@@ -41,6 +41,7 @@
 
 <section class="answer" aria-live="polite">
   <h2 id="answerTitle"></h2>
+  <p id="answerNote" class="note"></p>
   <div id="answerBody"></div>
   <div id="quizButtons" hidden>
     <button type="button" data-guess="yes">Yes, both can run</button>
@@ -60,6 +61,11 @@
   </table>
 </section>
 
+<section class="rules">
+  <h2>The safety rules</h2>
+  <ul id="rules"></ul>
+</section>
+
 <section class="matrix">
   <h2>Which routes conflict</h2>
   <p>Click a square to compare the two routes on the panel. Arrow keys move around the table.</p>
@@ -72,6 +78,7 @@
 </section>
 </main>
 <script src="layout.js"></script>
+<script src="rules.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

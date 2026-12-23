@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Bahnschrift, Arial, sans-serif" font-size="20">
-  <title>Proposed layout: two stations, two tracks, one crossover</title>
+  <title>Layout: two stations, two tracks, one crossover</title>
   <rect width="900" height="400" fill="#fff"/>
   <g fill="#e4e7de"><rect x="30" y="158" width="250" height="84"/><rect x="620" y="158" width="250" height="84"/></g>
   <g text-anchor="middle"><text x="155" y="207">STATION A (west)</text><text x="745" y="207">STATION B (east)</text></g>
@@ -17,5 +17,5 @@
     <circle cx="272" cy="74" r="10"/><circle cx="628" cy="74" r="10"/><circle cx="272" cy="336" r="10"/><circle cx="628" cy="336" r="10"/>
   </g>
   <g text-anchor="middle"><text x="250" y="52">SIG_A1 &#8594;</text><text x="650" y="52">&#8592; SIG_B1</text><text x="250" y="372">SIG_A2 &#8594;</text><text x="650" y="372">&#8592; SIG_B2</text></g>
-  <text x="450" y="30" text-anchor="middle" font-size="17">PROPOSED. Not agreed yet.</text>
+  <text x="450" y="30" text-anchor="middle" font-size="17">Default taken, not yet confirmed.</text>
 </svg>

@@ -14,7 +14,7 @@ p { margin: 0 0 8px; max-width: 76ch; }
 .stamp { display: inline-block; border: 2px solid var(--red); color: var(--red); padding: 1px 8px; margin: 2px 0 14px; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 26px 30px; padding-bottom: 50px; }
-.panel, .routes, .assume { grid-column: 1 / -1; }
+.panel, .routes, .rules, .assume { grid-column: 1 / -1; }
 .matrix { grid-column: 1; grid-row: 2; }
 .answer { grid-column: 2; grid-row: 2; }
 
@@ -63,6 +63,7 @@ button:hover { background: #fff3c4; }
 button:focus-visible { outline: 4px solid #0039c9; outline-offset: 1px; }
 button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .answer { border-left: 5px solid var(--ink); padding-left: 16px; min-height: 270px; }
+.note:empty { display: none; } .note { background: #fff3c4; padding: 6px 10px; }
 .answer ul { margin: 0 0 8px; padding-left: 20px; }
 .tools, #quizButtons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #quizButtons[hidden] { display: none; }
@@ -83,6 +84,9 @@ table { border-collapse: collapse; }
 #matrix td button.shown { outline: 4px solid var(--ink); outline-offset: -1px; }
 #matrix td button:focus-visible { outline: 4px solid #0039c9; }
 #matrix .same { text-align: center; color: #666b63; }
+.rules ul { list-style: none; margin: 0; padding: 0; }
+.rules li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 8px 0; border-bottom: 1px solid #a9aca3; }
+.rules p { margin: 0; }
 .assume li { margin-bottom: 4px; max-width: 75ch; }
 
 @media (max-width: 860px) {

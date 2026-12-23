@@ -80,3 +80,48 @@ refused, for ever. Nothing is unsafe and nothing moves. With three trains there 
 platform, and at least one route leads into each platform.
 
 This is why the plan includes cover properties as well as safety properties.
+
+<details><summary>Check yourself: stage 1</summary>
+
+1. *RT_A1_B2 and RT_B2_A1 both need PT_M at REVERSE. Why do they still conflict?*
+   They share BLK_M1 and BLK_M2, so the trains would meet head-on.
+2. *BLK_M1 is occupied and PT_M is at REVERSE. Why is RT_A2_B2 refused?*
+   It needs NORMAL, and the points cannot move under a train.
+3. *Why is the starting platform not in a route's block list?*
+   The train is standing there. The route would be blocked by its own train.
+
+</details>
+
+## Stage 2: properties
+
+### Property
+
+**Example.** "SIG_A1 is green" and "BLK_B1 is occupied" with PT_M at NORMAL. If both are ever true in
+the same clock cycle, the design is broken.
+
+A **property** is a sentence about the design that must be true in every cycle. As code:
+
+    assert (!signal_green[0] || clear_a1_b1);
+
+Read `!X || Y` as "if X then Y". If X is false, the first half is true and there is nothing to check.
+
+### Assert, assume, cover
+
+**Example.** Think of a driving test.
+
+| Word | In the test | Here |
+|---|---|---|
+| assert | "You must stay in your lane." Checked. | No two trains in one block |
+| assume | "Other cars obey traffic lights." Taken as given. | Trains stop at red |
+| cover | "Show me one right turn." Must happen at least once. | A train crosses from A1 to B2 |
+
+An **assume** throws away behaviour, so every assume makes the proof say a bit less. An assume
+that is too strong is the easiest way to fool yourself. That is why they are few, named and listed.
+
+### Why the model trains know nothing about routes
+
+**Example.** Suppose the conflict table is missing an entry. If the modelled trains followed the route
+table, they might politely avoid each other and hide the mistake.
+
+So a train only follows the rails: from BLK_M1 going east, NORMAL leads to B1 and REVERSE leads to
+M2. Whether that was a good idea is for P0 to find out.

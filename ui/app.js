@@ -25,7 +25,7 @@ const PATHS = {
 const GAPS = { NORMAL: "M393 128L371 153M507 272L529 247", REVERSE: "M415 113V147M485 253V287" };
 
 // ---- What the user has set ----
-const state = { one: null, two: null, occupied: new Set(), quiz: null };  // quiz: null, "asking", "yes", "no"
+const state = { one: null, two: null, occupied: new Set(), quiz: null, note: "" };  // quiz: null, "asking", "yes", "no"
 
 const route = id => LAYOUT.routes.find(r => r.id === id);
 const pair = (a, b) => LAYOUT.pairs.find(p => (p.a === a && p.b === b) || (p.a === b && p.b === a));
@@ -128,9 +128,20 @@ for (const r of LAYOUT.routes) {
 
 for (const a of LAYOUT.assumptions) el("li", {}, $("assumptions"), a);
 
+for (const r of RULES) {
+  const li = el("li", { id: `rule_${r.id}` }, $("rules"));
+  el("strong", {}, li, r.id);
+  el("p", {}, li, r.text);
+  el("button", { type: "button", "aria-label": `Show ${r.id} on the panel` }, li, "Show me").addEventListener("click", () => {
+    Object.assign(state, { one: r.show.one, two: r.show.two, quiz: null, note: `${r.id}: ${r.note}`, occupied: new Set(r.show.trains) });
+    draw();
+    document.querySelector(".panel").scrollIntoView({ block: "start" });
+  });
+}
+
 // ---- Actions ----
-function choose(id) { state.one = id; state.two = null; state.quiz = null; draw(); }
-function compare(a, b) { state.one = a; state.two = b; state.quiz = null; draw(); }
+function choose(id) { state.one = id; state.two = null; state.quiz = null; state.note = ""; draw(); }
+function compare(a, b) { state.one = a; state.two = b; state.quiz = null; state.note = ""; draw(); }
 function toggleTrain(id) {
   if (!state.occupied.delete(id)) state.occupied.add(id);
   draw();
@@ -158,6 +169,7 @@ $("quizButtons").addEventListener("click", e => {
 
 // ---- Redraw everything from state ----
 function draw() {
+  $("answerNote").textContent = state.note;
   const one = state.one && route(state.one), two = state.two && route(state.two);
   const asking = state.quiz === "asking";
   const both = one && two ? pair(one.id, two.id) : null;
