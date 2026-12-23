@@ -107,3 +107,11 @@ Any later proof is only as good as this list.
 | 4 | What is past the stations? | Nothing, the line ends | Open ends where trains enter and leave. More realistic, more assumptions |
 | 5 | Does the crossover get its own block? | No, it is split between BLK_M1 and BLK_M2 | A separate BLK_X. Finer detail, one more block |
 | 6 | When is a route released? | Only when the train is fully inside the last block. No cancelling | Free each block as the train leaves it. More trains per hour, harder to prove |
+
+Three more came up while writing the RTL. They were also taken without asking:
+
+| # | Question | Taken | Other option |
+|---|---|---|---|
+| 7 | Can a route be set with no train waiting? | No. It could never be released, because nothing would arrive | Allow it and add cancelling |
+| 8 | Two requests want the same platform. Who wins? | The lower route number, always. Simple, but one route can be starved | Take turns (round robin). A few more flip-flops |
+| 9 | What does reset do to the points? | Leaves them where they are | Send them to NORMAL. Unsafe with a train on them, see bug 3 |

@@ -125,3 +125,242 @@ table, they might politely avoid each other and hide the mistake.
 
 So a train only follows the rails: from BLK_M1 going east, NORMAL leads to B1 and REVERSE leads to
 M2. Whether that was a good idea is for P0 to find out.
+
+<details><summary>Check yourself: stage 2</summary>
+
+1. *What is the difference between assert and assume?*
+   An assert is checked and can fail. An assume is taken as given and removes behaviour from the proof.
+2. *A design keeps every signal red for ever. Which properties does it break?*
+   None. It is safe and useless. Only the cover goals fail.
+3. *Why does P0 use modelled trains and not the conflict table?*
+   If the table is wrong, a check built from the same table would be wrong in the same way.
+
+</details>
+
+## Stage 3: the RTL
+
+### One route from start to end
+
+**Example.** A train waits in A1. The points are at NORMAL and it wants to cross to B2.
+
+| Clock | What happens | route_set | command | points | SIG_A1 |
+|---|---|---|---|---|---|
+| 1 | RT_A1_B2 is requested and every check passes | 0 | NORMAL | NORMAL | red |
+| 2 | The route is set and the points get their order | 1 | REVERSE | NORMAL | red |
+| 3 | The points are moving | 1 | REVERSE | moving | red |
+| 4 | The points have arrived | 1 | REVERSE | REVERSE | **green** |
+| 5 | The front of the train enters BLK_M1 | 1 | REVERSE | REVERSE | red |
+| ... | The train rolls through BLK_M1 and BLK_M2 | 1 | REVERSE | REVERSE | red |
+| n | Only BLK_B2 is still occupied | 1 | REVERSE | REVERSE | red |
+| n+1 | The route is released | 0 | REVERSE | REVERSE | red |
+
+The points can take longer than one clock. The signal just waits.
+
+### Only 7 flip-flops
+
+One bit per route (set or not) and one bit for the points command. Everything else is
+combinational logic. There is no separate "train has entered" state, because the detectors
+already say so: once a train is in BLK_M1, the blocks are not clear, so the signal is red.
+
+The price is trust in the detectors. If BLK_M1 blinked to clear for a moment with a train in it, the
+signal could go green again. Assumption 6 says that never happens. A real system would not rely on it.
+
+### Two requests in the same clock cycle
+
+**Example.** Trains wait in A1 and A2. Both ask for B2 in the same cycle. No route is set yet,
+so each request looks fine on its own.
+
+The grant logic goes through the routes in order inside one `for` loop, and a route granted earlier in
+the loop counts as set for the later ones. In C++ you would picture a loop running six times. In
+hardware all six steps exist at once, one after another in a chain of gates:
+
+    grant[2] depends on grant[1] and grant[0]
+    grant[1] depends on grant[0]
+
+This is a **fixed-priority arbiter**. Lower route numbers win ties.
+
+### It is safe, but not fair
+
+In a long simulation with three trains and requests held on, RT_A1_B2 won 738 times and RT_A2_B2 won
+once. They want the same platform, and the lower number always wins. Nothing unsafe happens, but the train in
+A2 waits almost for ever. Choosing who goes next is a job for the signaller, not for the
+interlocking, so the design leaves it alone.
+
+### Some conflicts can never come up
+
+**Example.** RT_A1_B1 needs B1 empty. RT_B1_A1 needs a train waiting in B1. Both can never be allowed
+at once, even with no conflict table.
+
+Going through the table, only 4 of the 11 conflicts really need their entry in this design. They
+are the pairs that start at the same signal or end in the same platform. The other 7 are already
+refused by the occupied check. They stay in the table anyway: a second reason to say no costs a few gates.
+
+### Reset is not always "set everything to 0"
+
+**Example.** A train is on the crossover and PT_M is at REVERSE. Reset arrives. If the command
+register resets to 0, that means NORMAL, and the points move under the train.
+
+So on reset the command copies where the points are now. See bug 3 in stage 5.
+
+### A test that tests nothing
+
+The first simulation ran 100,000 cycles with no assertion failing. It also completed zero routes: it
+started with a train in all four platforms, so nothing could ever move. Counting completed routes
+caught it. The testbench now fails if nothing moved.
+
+<details><summary>Check yourself: stage 3</summary>
+
+1. *Why does the signal wait for pt_reverse and not just for pt_cmd_reverse?*
+   The command says where the points should go. The detector says where they are. They take time to move.
+2. *Where is "the train has entered" stored?*
+   Nowhere. The block detectors show it, and the signal needs every block ahead to be clear.
+3. *Two conflicting requests arrive in the same cycle. What stops both being granted?*
+   The loop checks each request against the routes granted earlier in the same loop.
+
+</details>
+
+## Stage 4: the proof
+
+### Bounded check
+
+**Example.** A counter starts at 0 and adds 2 every clock. Claim: it never equals 7. Check clock 0, 1, 2,
+up to 30: 0, 2, 4, ... The claim holds that far.
+
+That is a **bounded model check** (BMC). The solver tries every possible input for the first 30 cycles.
+It is far stronger than a random test, but it says nothing about cycle 31.
+
+### Induction
+
+**Example.** Same counter, same claim. Induction asks two questions.
+
+1. Base: does the claim hold at the start?
+2. Step: take *any* state where the claim holds. Does it still hold one clock later?
+
+If both are yes, it holds for ever. Now try the step from the state 5. The claim holds (5 is not 7),
+but one clock later the counter is 7. The step fails, although a real counter can never be at 5.
+
+### Helper facts (strengthening invariants)
+
+The fix is to also prove "the counter is always even". Then 5 is no longer a legal starting point for the
+step, and the proof goes through. The extra fact is proved in the same run. It is not assumed.
+
+In this project the same thing happens. "No two trains share a block" is too weak alone. The
+solver could start from a state with one train in BLK_M1 rolling towards BLK_B1, and another train already
+standing in BLK_B1. No rule is broken yet, but it is one clock from a collision. The helper facts rule
+that state out:
+
+| Helper | In plain English |
+|---|---|
+| INV_WAY_AHEAD_IS_FREE | If a train is in the middle, no other train is on the blocks it still has to enter |
+| INV_TRAIN_IN_ONE_PIECE | A train covers one unbroken stretch of rail, joined up the way the points lie |
+| INV_CMD_MATCHES_ROUTE | If a route is set, the command to the points is the one that route needs |
+| INV_POINTS_ONE_PLACE | The points never report both positions |
+
+How much they matter, tried on this design:
+
+| Run | Result |
+|---|---|
+| Induction, depth 4, with helpers | proved |
+| Induction, depth 25, without helpers | not proved, the step fails |
+
+Going deeper did not help. A train may wait for any number of cycles, so the solver can always make the bad
+starting state last longer than the depth.
+
+A second method, called PDR, finds helper facts by itself. It proves the same assertions and is run as
+a cross-check.
+
+### When two tools disagree
+
+The first proof run failed after 3 cycles, on a design that had passed 1.8 million cycles of
+simulation. Two explanations: the solver found a rare bug, or the tools were not looking at the same design.
+
+It was the second. Yosys had misread the tables in the package, without a warning (details in
+properties.md). It was caught because the properties do not use those tables. If they had, both sides would
+have been wrong in the same way, and the proof could have passed.
+
+Now the simulation is also run on the netlist Yosys produces, with the same random seeds, and the counts
+have to match exactly.
+
+<details><summary>Check yourself: stage 4</summary>
+
+1. *BMC passes for 30 cycles. What do you know about cycle 31?*
+   Nothing. Only induction or PDR covers every cycle.
+2. *Why is a helper fact asserted and not assumed?*
+   An assumed fact that is wrong would hide real bugs. An asserted one has to be proved too.
+3. *How do we know the assumptions do not contradict each other?*
+   The cover goals are reached under the same assumptions, so at least those behaviours exist.
+
+</details>
+
+## Stage 5: breaking it on purpose
+
+**Example.** A smoke alarm that never makes a sound could mean no fire or a flat battery. You press the test
+button to find out. Here the button is a bug.
+
+| Bug | The change | Caught by |
+|---|---|---|
+| 1 | Two requests in one cycle are not checked against each other | P1_NO_CONFLICTING_ROUTES |
+| 2 | Green looks at the points command, not at the points | P2_GREEN_MEANS_POINTS_LOCKED |
+| 3 | Reset sends the points to NORMAL | P3_POINTS_STILL_UNDER_TRAIN |
+
+The tables are in `formal/results/`. The solver picks anything that is not forbidden, so its traces have odd
+details, like a train turning round for no reason or a reset that does not matter.
+
+### Broken rule versus collision
+
+For each bug there is a second run with only P0 switched on: can it get as far as two trains in one
+block? All three can. I expected bug 1 to stop short of a collision, because the points can only suit one of
+the routes. The solver found the gap: in the first cycle the points have not moved yet, so
+the train going straight gets green too, and then the points move while it is on its way.
+
+### Reading a counterexample
+
+Bug 3, in five steps:
+
+1. RT_A1_B2 is set and the points go to REVERSE.
+2. SIG_A1 turns green. The train enters BLK_M1. Reset strikes in the same cycle.
+3. The command register is now 0, which means NORMAL.
+4. The points move with the train on BLK_M1.
+5. The train goes straight on to B1, where another train is standing.
+
+<details><summary>Check yourself: stage 5</summary>
+
+1. *Why keep designs that fail?*
+   They show that the properties can fail, so a pass means something.
+2. *In bug 2, why is the command not good enough?*
+   The points take time. For a few cycles the command says REVERSE and the rails still lead to the other track.
+3. *Why does "reset everything to 0" cause bug 3?*
+   0 means NORMAL. If the points were at REVERSE, reset is an order to move them.
+
+</details>
+
+## Stage 6: the visualiser
+
+**Example.** One line of a waveform file, `b000101 K`, means "signal K is now 000101". K was given a name at
+the top of the file: `occupied`. So blocks A1 and M1 are occupied.
+
+The path from hardware to picture:
+
+    simulator or solver -> .vcd waveform -> Rust program -> ui/traces.js -> page
+
+- The Rust program samples the waveform just before each rising clock edge. That is the value a
+  flip-flop would see.
+- It checks every trace again with rules written separately in Rust. A good trace that breaks a rule, or a
+  bug trace that does not, stops the program.
+- The page adds only the smooth movement between two clock cycles. It simulates nothing.
+
+In C++ the reader would be a chain of `if (words[0] == "$var")`. In Rust, `match words.as_slice()` looks at the
+shape of the list and picks out the pieces in one step:
+
+    ["$var", _, _, code, name, ..] => ...
+
+<details><summary>Check yourself: stage 6</summary>
+
+1. *Why sample just before the clock edge and not just after?*
+   After the edge the registers have already changed. Before it, everything belongs to the same cycle.
+2. *What does the page work out by itself?*
+   Only where to draw a train between two cycles. Blocks, signals, routes and points come from the recording.
+3. *The Rust check finds no problem in a trace. Is the design proved?*
+   No. It looked at one recording. The proof is the job of stage 4.
+
+</details>
