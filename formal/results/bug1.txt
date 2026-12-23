@@ -1,0 +1,11 @@
+Bug 1: requests in the same cycle
+Requests are checked against routes already set, but not against each other. The solver asks for several in one clock cycle and they all win.
+
+Cycle 2: P1: RT_A1_B2 and RT_A2_B2 are set together
+
+cycle  rst  routes set                 green              PT_M           command trains
+    1       -                          -                  REVERSE        REVERSE T1 west on BLK_A1, T2 east on BLK_B1, T3 west on BLK_A2
+    2  yes  RT_A1_B2 RT_A2_B2          SIG_A1             REVERSE        REVERSE T1 west on BLK_A1, T2 east on BLK_B1, T3 west on BLK_A2
+    3       -                          -                  REVERSE        REVERSE T1 west on BLK_A1, T2 east on BLK_B1, T3 west on BLK_A2
+    4       -                          -                  REVERSE        REVERSE T1 west on BLK_A1, T2 east on BLK_B1, T3 west on BLK_A2
+    5       -                          -                  REVERSE        REVERSE T1 west on BLK_A1, T2 east on BLK_B1, T3 west on BLK_A2

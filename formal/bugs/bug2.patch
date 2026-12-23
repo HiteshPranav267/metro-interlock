@@ -1,0 +1,11 @@
+--- a/rtl/interlock.sv
++++ b/rtl/interlock.sv
+@@ -62,7 +62,7 @@
+     for (int r = 0; r < NUM_ROUTES; r++)
+       route_green[r] = route_set[r]
+                     && (occupied & ROUTE_BLOCKS[6*r +: 6]) == '0
+-                    && (ROUTE_REVERSE[r] ? pt_reverse : pt_normal);
++                    && pt_cmd_reverse == ROUTE_REVERSE[r];
+     for (int s = 0; s < NUM_SIGNALS; s++)
+       signal_green[s] = (route_green & SIGNAL_ROUTES[6*s +: 6]) != '0;
+   end

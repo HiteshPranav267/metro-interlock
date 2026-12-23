@@ -1,0 +1,11 @@
+Bug 2: green before the points arrive
+The signal checks where the points were told to go, not where they are. It turns green too early.
+
+Cycle 2: P2: green into BLK_B1
+
+cycle  rst  routes set                 green              PT_M           command trains
+    1       -                          -                  NORMAL         NORMAL  T1 west on BLK_A1, T2 east on BLK_B1
+    2  yes  RT_A1_B2                   SIG_A1             NORMAL         REVERSE T1 west on BLK_A1, T2 east on BLK_B1
+    3       -                          -                  MOVING         NORMAL  T1 west on BLK_A1, T2 east on BLK_B1
+    4       -                          -                  MOVING         NORMAL  T1 west on BLK_A1, T2 east on BLK_B1
+    5       -                          -                  MOVING         NORMAL  T1 west on BLK_A1, T2 east on BLK_B1

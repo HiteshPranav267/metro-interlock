@@ -1,0 +1,12 @@
+Bug 2, played on until two trains meet
+A train leaves before the points have moved, so it ends up in the wrong platform.
+
+Cycle 4: P0: T1 and T4 are both on BLK_A2
+
+cycle  rst  routes set                 green              PT_M           command trains
+    1       -                          -                  NORMAL         REVERSE T1 east on BLK_A2, T4 east on BLK_B2
+    2  yes  RT_B2_A1                   SIG_B2             MOVING         REVERSE T1 east on BLK_A2, T4 west on BLK_B2
+    3       -                          -                  MOVING         NORMAL  T1 east on BLK_A2, T4 west on BLK_M2 BLK_B2
+    4       -                          -                  MOVING         NORMAL  T1 east on BLK_A2, T4 west on BLK_A2 BLK_M2
+    5       -                          -                  MOVING         NORMAL  T1 east on BLK_A2, T4 west on BLK_A2 BLK_M2
+    6       -                          -                  MOVING         NORMAL  T1 east on BLK_A2, T4 west on BLK_A2 BLK_M2

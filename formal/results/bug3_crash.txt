@@ -1,0 +1,14 @@
+Bug 3, played on until two trains meet
+The points move under the train, so it goes straight on into an occupied platform.
+
+Cycle 6: P0: T1 and T2 are both on BLK_B1
+
+cycle  rst  routes set                 green              PT_M           command trains
+    1       -                          -                  REVERSE        NORMAL  T1 west on BLK_B1, T2 east on BLK_A1, T4 east on BLK_A2
+    2       RT_A1_B2                   -                  MOVING         REVERSE T1 west on BLK_B1, T2 west on BLK_A1, T4 east on BLK_A2
+    3  yes  RT_A1_B2                   SIG_A1             REVERSE        REVERSE T1 west on BLK_B1, T2 east on BLK_A1, T4 east on BLK_A2
+    4       -                          -                  REVERSE        NORMAL  T1 west on BLK_B1, T2 east on BLK_A1 BLK_M1, T4 east on BLK_A2
+    5       -                          -                  MOVING         NORMAL  T1 west on BLK_B1, T2 east on BLK_M1, T4 east on BLK_A2
+    6       RT_A2_B2                   SIG_A2             NORMAL         NORMAL  T1 west on BLK_B1, T2 east on BLK_M1 BLK_B1, T4 east on BLK_A2
+    7       RT_A2_B2                   SIG_A2             NORMAL         NORMAL  T1 west on BLK_B1, T2 east on BLK_M1 BLK_B1, T4 east on BLK_A2
+    8       RT_A2_B2                   SIG_A2             NORMAL         NORMAL  T1 west on BLK_B1, T2 east on BLK_M1 BLK_B1, T4 east on BLK_A2

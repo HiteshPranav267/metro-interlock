@@ -1,0 +1,11 @@
+--- a/rtl/interlock.sv
++++ b/rtl/interlock.sv
+@@ -31,7 +31,7 @@
+     for (int r = 0; r < NUM_ROUTES; r++) begin
+       grant[r] = request[r]
+               && !route_set[r]
+-              && ((route_set | grant) & ROUTE_CONFLICTS[6*r +: 6]) == '0
++              && (route_set & ROUTE_CONFLICTS[6*r +: 6]) == '0
+               && (occupied & ROUTE_BLOCKS[6*r +: 6]) == '0
+               && (occupied & ROUTE_START[6*r +: 6]) != '0    // a train is waiting to use it
+               && (points_free || pt_cmd_reverse == ROUTE_REVERSE[r]);

@@ -1,0 +1,13 @@
+# Traces for the page. Read by model/ (cargo run).
+# name | top module | rule it must break, or none | title | description
+mixed | tb_interlock | none | Two trains, every route | Random requests for all six routes. Trains pass side by side on the straight tracks and wait for each other at the crossover.
+everyday | tb_interlock | none | Everyday service | Straight routes only. Two trains, one on each track, passing each other.
+crossover | tb_interlock | none | Over the crossover and back | One train crosses from A1 to B2 and comes back. The points have to move first, and the signal waits for them.
+three_trains | tb_interlock | none | Three trains, one free platform | With three trains only one platform is free, so most requests are refused.
+resets | tb_interlock | none | Resets at bad moments | Reset strikes again and again, sometimes with a train between stations. Signals drop to red and the points stay where they are.
+bug1 | interlock_formal | P1 | Bug 1: requests in the same cycle | Requests are checked against routes already set, but not against each other. The solver asks for several in one clock cycle and they all win.
+bug1_crash | interlock_formal | P0 | Bug 1, played on until two trains meet | Conflicting routes are set together, so the points move for one train while another is already on its way.
+bug2 | interlock_formal | P2 | Bug 2: green before the points arrive | The signal checks where the points were told to go, not where they are. It turns green too early.
+bug2_crash | interlock_formal | P0 | Bug 2, played on until two trains meet | A train leaves before the points have moved, so it ends up in the wrong platform.
+bug3 | interlock_formal | P3 | Bug 3: reset moves the points | Reset sends the points to NORMAL. The solver waits until a train is on its way to the crossover and then resets.
+bug3_crash | interlock_formal | P0 | Bug 3, played on until two trains meet | The points move under the train, so it goes straight on into an occupied platform.

@@ -1,0 +1,11 @@
+--- a/rtl/interlock.sv
++++ b/rtl/interlock.sv
+@@ -52,7 +52,7 @@
+ 
+   // On reset, keep the points where they are. A train may be standing on them.
+   always_ff @(posedge clk) begin
+-    if (rst)               pt_cmd_reverse <= pt_reverse;
++    if (rst)               pt_cmd_reverse <= 1'b0;
+     else if (grant != '0)  pt_cmd_reverse <= (grant & ROUTE_REVERSE) != '0;
+   end
+ 
