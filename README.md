@@ -10,7 +10,7 @@ green. The picture is a replay of the RTL running in simulation.
 
 ## Try it
 
-Open `ui/index.html` in a browser. Nothing to install.
+**[Open the live page](https://hiteshpranav267.github.io/metro-interlock/)**, or open `ui/index.html` from a copy of this folder. Nothing to install.
 
 - **Watch the hardware:** play recordings of the RTL, step clock by clock, or watch the three broken versions
   crash.

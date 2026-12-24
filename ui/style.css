@@ -6,7 +6,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--desk); color: var(--ink);
   font: 17px/1.5 Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", Arial, sans-serif; }
-header, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+footer { padding-bottom: 30px; } footer a { color: inherit; }
 header { padding-top: 22px; }
 h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
 h2 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
@@ -116,7 +117,7 @@ table { border-collapse: collapse; }
   .answer { min-height: 0; }
 }
 @media (max-width: 560px) {
-  header, main { padding-left: 12px; padding-right: 12px; }
+  header, main, footer { padding-left: 12px; padding-right: 12px; }
   nav { padding: 0 12px; }
   svg text { font-size: 32px; } .train text, .clash text, .signal .lamp { font-size: 26px; } .train-name { font-size: 24px !important; }
   .wavebox text { font-size: 13px; }
