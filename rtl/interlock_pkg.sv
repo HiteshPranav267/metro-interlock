@@ -1,5 +1,4 @@
 // Names and tables from docs/layout.md.
-// Default taken, not yet confirmed by Hitesh.
 //
 // Each table has one row per route. Rows are written from route 5 down to route 0,
 // because the leftmost part of a vector is its highest bits.

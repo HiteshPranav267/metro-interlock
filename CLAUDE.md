@@ -34,12 +34,12 @@ everything red is safe but useless.
 
 ## Status
 Stages 1 to 7 done (2026-12-23), built without Hitesh at the keyboard.
-Layout and design choices: default taken, not yet confirmed by Hitesh. Nine decisions are listed at
+Layout and design choices: settled 2026-12-24. Hitesh left them to Claude, who kept all nine, listed at
 the end of docs/layout.md.
 
 - P0 to P4 proved for any number of cycles (k-induction depth 4, cross-checked with PDR).
 - 12 of 12 cover goals reached. Three bugs each caught by the rule meant for it.
 - Random simulation: 6 runs of 300,000 cycles, on the RTL and partly on the Yosys netlist.
 
-Not done: no place and route, so no area or timing numbers. Not run on an FPGA. No GitHub repo.
-Next: Hitesh reviews the decisions and goes through docs/notes.md with the check questions.
+Not done: no place and route, so no area or timing numbers. Not run on an FPGA. On GitHub, public.
+Next: Hitesh goes through docs/notes.md with the check questions.

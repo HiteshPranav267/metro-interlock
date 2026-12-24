@@ -1,7 +1,7 @@
 # Layout, routes and conflicts (stage 1)
 
-**Status: default taken, not yet confirmed.** The later stages use this layout. Hitesh still has to
-confirm the decisions at the bottom.
+**Status: settled on 24 Dec 2026.** The later stages use this layout. The choices behind it, and what was
+turned down, are listed at the bottom.
 
 The page in `ui/` shows the same tables. Its data is in `ui/layout.js`. If you change one,
 change the other.
@@ -97,9 +97,9 @@ Any later proof is only as good as this list.
 9. At reset, no block holds more than one train and every train is standing in a platform.
 10. A train may wait at a green signal for any length of time.
 
-## Decisions: defaults taken, not yet confirmed by Hitesh
+## Decisions
 
-| # | Question | Proposed | Other option |
+| # | Question | Chosen | Other option |
 |---|---|---|---|
 | 1 | Are the names above fine? | Yes, as listed | Any scheme that is legal in SystemVerilog |
 | 2 | Can trains run both ways on each track? | Yes, 6 routes. Gives head-on conflicts to prove safe | One way per track. Fewer routes, less to prove |
@@ -108,9 +108,9 @@ Any later proof is only as good as this list.
 | 5 | Does the crossover get its own block? | No, it is split between BLK_M1 and BLK_M2 | A separate BLK_X. Finer detail, one more block |
 | 6 | When is a route released? | Only when the train is fully inside the last block. No cancelling | Free each block as the train leaves it. More trains per hour, harder to prove |
 
-Three more came up while writing the RTL. They were also taken without asking:
+Three more came up while writing the RTL:
 
-| # | Question | Taken | Other option |
+| # | Question | Chosen | Other option |
 |---|---|---|---|
 | 7 | Can a route be set with no train waiting? | No. It could never be released, because nothing would arrive | Allow it and add cancelling |
 | 8 | Two requests want the same platform. Who wins? | The lower route number, always. Simple, but one route can be starved | Take turns (round robin). A few more flip-flops |

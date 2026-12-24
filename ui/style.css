@@ -11,7 +11,6 @@ header { padding-top: 22px; }
 h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
 h2 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
 p { margin: 0 0 8px; max-width: 76ch; }
-.stamp { display: inline-block; border: 2px solid var(--red); color: var(--red); padding: 1px 8px; margin: 2px 0 14px; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 26px 30px; padding-bottom: 50px; }
 .panel, .routes, .rules, .assume { grid-column: 1 / -1; }
